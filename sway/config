@@ -2,6 +2,10 @@
 xwayland enable
 
 
+exec systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
+exec hash dbus-update-activation-environment 2>/dev/null && \
+     dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+
 ### Output & Appearance
 # output * bg /home/evan/Pictures/wpp/p5r.jpg fill
 output * bg /home/evan/Pictures/wpp/noit.png fill
@@ -20,7 +24,7 @@ client.unfocused        #303030 #303030 #888888
 client.focused_inactive #303030 #303030 #888888 
 client.urgent           #888888 #888888 #ffffff
 
-input "2:7:SynPS/2_Synaptics_TouchPad" {
+input type:touchpad {
     dwt disabled
     tap enabled
     natural_scroll enabled
